@@ -3,8 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { Reveal } from "./Reveal";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/info@ekasibusinessacademy.co.za";
-
 const address = "617 Jobela Str, Naledi Ext 2, Soweto, Johannesburg, 1861";
 
 const contactItems = [
@@ -52,10 +50,9 @@ export function Contact() {
     setStatus("loading");
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
       });
       if (res.ok) {
         setStatus("success");
